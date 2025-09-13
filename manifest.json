@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Coursera JP Subtitles TTS",
+  "description": "Read Coursera subtitles in Japanese via Web Speech API.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.coursera.org/*",
+    "https://*.coursera.org/*"
+  ],
+  "action": {
+    "default_title": "Coursera TTS",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://coursera.org/*",
+        "https://www.coursera.org/*",
+        "https://*.coursera.org/*"
+      ],
+      "run_at": "document_idle",
+      "js": ["src/contentScript.js"],
+      "all_frames": true
+    }
+  ],
+  "options_page": "src/options.html"
+}
